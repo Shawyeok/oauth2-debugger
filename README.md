@@ -74,12 +74,28 @@ back on the same page with the full token response and decoded/verified claims.
                                  colliding with whatever else is running on your
                                  machine; pass a fixed port for a bookmarkable URL)
 --issuer URL                    default: https://auth.example.com
+--authorize-endpoint URL        authorization endpoint override (takes precedence
+                                 over discovery; still editable on the page)
+--token-endpoint URL            token endpoint override (takes precedence over
+                                 discovery; still editable on the page)
 --client-id ID                  default form value (still editable on the page)
 --scope "a b c"                 default form value (default: openid)
 --pkce-method S256|plain|none   default form value (default: S256)
 --no-verify-jwks                default the verify-signature toggle to off
 --no-browser                    don't auto-open the form page
 ```
+
+For example, override either endpoint independently, or both:
+
+```bash
+uvx oauth2-debugger --issuer https://auth.example.com \
+  --client-id my-client \
+  --authorize-endpoint https://auth.example.com/custom/authorize \
+  --token-endpoint https://auth.example.com/custom/token
+```
+
+Endpoints left unspecified use discovery from the issuer. Providing both overrides
+lets the authorization and token exchange run without discovery.
 
 ## Registering a test client
 

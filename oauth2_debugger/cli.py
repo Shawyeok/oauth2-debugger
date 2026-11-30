@@ -32,6 +32,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "spec-compliant authorization server. Pass a fixed port if you want a bookmarkable URL.",
     )
     parser.add_argument("--issuer", default=DEFAULT_ISSUER, help=f"Default issuer shown on the form (default: {DEFAULT_ISSUER})")
+    parser.add_argument(
+        "--authorize-endpoint", default="", metavar="URL",
+        help="Authorization endpoint override shown on the form (takes precedence over discovery)",
+    )
+    parser.add_argument(
+        "--token-endpoint", default="", metavar="URL",
+        help="Token endpoint override shown on the form (takes precedence over discovery)",
+    )
     parser.add_argument("--client-id", default="", help="Default client_id shown on the form")
     parser.add_argument("--scope", default="openid", help="Default scope shown on the form")
     parser.add_argument(
@@ -57,8 +65,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         "scope": args.scope,
         "pkce_method": args.pkce_method,
         "verify_jwks": "no" if args.no_verify_jwks else "yes",
-        "authorize_endpoint": "",
-        "token_endpoint": "",
+        "authorize_endpoint": args.authorize_endpoint,
+        "token_endpoint": args.token_endpoint,
     }
     try:
         webapp.run(host=args.host, port=args.port, defaults=defaults, open_browser=not args.no_browser)
